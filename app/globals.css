@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+:root {
+  --font-body: "Inter", sans-serif;
+  --font-display: "Inter Tight", sans-serif;
+  --color-bg: #22070a;
+  --color-surface: #101010;
+  --color-surface-strong: #161616;
+  --color-text: #f6efe7;
+  --color-muted: rgba(246, 239, 231, 0.62);
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-accent: #ff7a2d;
+  --color-accent-soft: #ffb17a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+body {
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, rgba(220, 38, 38, 0.24), rgba(34, 7, 10, 0) 34%),
+    radial-gradient(circle at top left, rgba(153, 27, 27, 0.4), transparent 44%),
+    radial-gradient(circle at 82% 12%, rgba(153, 27, 27, 0.28), transparent 40%),
+    var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+@media (any-pointer: fine) {
+  html,
+  body,
+  a,
+  button {
+    cursor: none;
+  }
+}
+
+::selection {
+  background: rgba(255, 124, 45, 0.32);
+  color: white;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+video {
+  display: block;
+}
+
+.lenis,
+.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.hero-mask-shell {
+  clip-path: polygon(0 7%, 78% 0, 100% 17%, 100% 93%, 22% 100%, 0 83%);
+}
+
+.hero-mask {
+  clip-path: polygon(0 7%, 78% 0, 100% 17%, 100% 93%, 22% 100%, 0 83%);
+}
+
+.line-mask {
+  overflow: hidden;
+}
+
+.cursor-root {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+}
+
+.cursor-ring,
+.cursor-dot {
+  position: fixed;
+  left: 0;
+  top: 0;
+  border-radius: 999px;
+  transform: translate3d(-50%, -50%, 0);
+  will-change: transform, opacity;
+}
+
+.cursor-ring {
+  height: 2.9rem;
+  width: 2.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background:
+    radial-gradient(circle at center, rgba(255, 122, 45, 0.18), rgba(255, 122, 45, 0.02));
+  backdrop-filter: blur(10px);
+}
+
+.cursor-dot {
+  height: 0.45rem;
+  width: 0.45rem;
+  background: var(--color-accent);
+  box-shadow: 0 0 22px rgba(255, 122, 45, 0.8);
+}
+
+.cursor-label {
+  position: fixed;
+  left: 0;
+  top: 0;
+  transform: translate3d(-50%, calc(-50% + 2.5rem), 0);
+  white-space: nowrap;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(8, 8, 8, 0.9);
+  padding: 0.5rem 0.85rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.88);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.works-pin {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  min-height: auto;
+  overflow: hidden;
+}
+
+.works-track {
+  display: flex;
+  align-items: stretch;
+  gap: 1.5rem;
+  padding-inline: 0;
+  width: max-content;
+}
+
+.project-card {
+  position: relative;
+  width: min(72vw, 34rem);
+  min-width: min(72vw, 34rem);
+  overflow: hidden;
+  border-radius: 1.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  transition:
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.45s ease,
+    border-color 0.45s ease,
+    background-color 0.45s ease;
+}
+
+.project-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(10, 10, 10, 0.04), rgba(10, 10, 10, 0.72) 75%),
+    linear-gradient(145deg, rgba(255, 122, 45, 0.18), transparent 35%);
+}
+
+.project-card.is-dim {
+  opacity: 0.34;
+}
+
+.project-card:hover {
+  border-color: rgba(255, 122, 45, 0.56);
+  background: rgba(255, 122, 45, 0.08);
+}
+
+.project-card video,
+.project-card img {
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), filter 0.45s ease;
+}
+
+.project-card:hover video,
+.project-card:hover img {
+  transform: scale(1.07);
+}
+
+.project-card:hover .project-glow {
+  opacity: 1;
+}
+
+.project-glow {
+  position: absolute;
+  inset: auto 1.5rem 1.5rem auto;
+  height: 6rem;
+  width: 6rem;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 122, 45, 0.34), rgba(255, 122, 45, 0));
+  opacity: 0;
+  filter: blur(18px);
+  transition: opacity 0.45s ease;
+}
+
+.magnetic-shell {
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+@media (max-width: 1023px) {
+  .works-pin {
+    min-height: auto;
+  }
+
+  .works-track {
+    width: 100%;
+    flex-direction: column;
+    padding-inline: 0;
+  }
+
+  .project-card,
+  .project-card.is-dim {
+    width: 100%;
+    min-width: 100%;
+    opacity: 1;
+  }
+}
